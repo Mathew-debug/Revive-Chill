@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revive&Chill — Appliance Repair in Austin, TX</title>
+  <meta name="description" content="Professional appliance repair in Austin, TX. Transparent estimates, in-home service, and clear communication." />
+  <meta name="theme-color" content="#0F766E" />
+
+  <style>
+    :root{
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --text: #0B1220;
+      --muted: #475569;
+
+      --border: rgba(15, 23, 42, 0.12);
+      --border-2: rgba(15, 23, 42, 0.08);
+
+      --primary: #0F766E;
+      --primary-2: #0B5C56;
+      --primary-weak: rgba(15,118,110,0.10);
+
+      --danger: #B91C1C;
+      --ok: #15803D;
+
+      --shadow-sm: 0 10px 22px rgba(15, 23, 42, 0.06);
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.10);
+      --radius: 18px;
+      --radius-sm: 14px;
+      --max: 1120px;
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 520px at 50% -10%, rgba(15,118,110,0.12), transparent 60%),
+                  radial-gradient(900px 520px at 90% 10%, rgba(22,163,74,0.10), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration:none; }
+    .container{ max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior:auto !important; }
+    }
+
+    .skip{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip:focus{
+      left: 16px; top: 12px; width:auto; height:auto;
+      background:#fff; padding:10px 12px; border-radius:12px;
+      border:1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      z-index: 999;
+    }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      background: rgba(246,248,247,0.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-2);
+      transition: box-shadow .35s var(--ease), background .35s var(--ease);
+    }
+    header.scrolled{
+      background: rgba(246,248,247,0.92);
+      box-shadow: 0 10px 22px rgba(15,23,42,0.06);
+    }
+
+    .head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 240px;
+    }
+    .logo{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background:
+        radial-gradient(14px 14px at 28% 30%, rgba(255,255,255,0.65), transparent 60%),
+        linear-gradient(135deg, var(--primary), #16A34A);
+      box-shadow: 0 14px 24px rgba(15,118,110,0.22);
+      flex: 0 0 auto;
+      position: relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,0.35) 50%, transparent 65%);
+      transform: translateX(-35%) rotate(18deg);
+      animation: sheen 6s var(--ease) infinite;
+      opacity: 0.65;
+    }
+    @keyframes sheen{
+      0%, 55%{ transform: translateX(-55%) rotate(18deg); opacity:0; }
+      65%{ opacity:0.6; }
+      100%{ transform: translateX(55%) rotate(18deg); opacity:0; }
+    }
+
+    .brand b{ display:block; font-size: 14px; letter-spacing: 0.2px; }
+    .brand span{ display:block; font-size: 12px; color: var(--muted); margin-top:-2px; }
+
+    nav{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items:center;
+    }
+    nav a{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease);
+    }
+    nav a:hover{
+      background: rgba(15,118,110,0.10);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .head-actions{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 300px;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-2);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--primary), #16A34A);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 16px 30px rgba(15, 118, 110, 0.22);
+      transition: transform .18s var(--ease), filter .18s var(--ease), box-shadow .18s var(--ease);
+      position: relative;
+      overflow:hidden;
+    }
+    .btn::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.25) 52%, transparent 64%);
+      transform: translateX(-45%) rotate(18deg);
+      transition: transform .5s var(--ease);
+      opacity: 0.0;
+    }
+    .btn:hover{
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(15, 118, 110, 0.26);
+    }
+    .btn:hover::after{ transform: translateX(45%) rotate(18deg); opacity: 1; }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn.secondary{
+      background: rgba(255,255,255,0.90);
+      color: var(--primary-2);
+      border-color: rgba(15,118,110,0.22);
+      box-shadow: none;
+      font-weight: 800;
+    }
+    .btn.secondary:hover{ background: rgba(15,118,110,0.06); }
+
+    main{ padding-bottom: 18px; }
+    section{ padding: 24px 0; }
+
+    .hero{ padding: 34px 0 22px; position: relative; }
+    .hero::before{
+      content:"";
+      position:absolute;
+      width: 620px; height: 620px;
+      left: -180px; top: -260px;
+      background: radial-gradient(circle at 30% 30%, rgba(15,118,110,0.18), transparent 55%),
+                  radial-gradient(circle at 70% 65%, rgba(22,163,74,0.16), transparent 55%);
+      filter: blur(10px);
+      animation: floaty 10s var(--ease) infinite;
+      pointer-events:none;
+    }
+    @keyframes floaty{
+      0%,100%{ transform: translate(0,0) scale(1); }
+      50%{ transform: translate(18px, 20px) scale(1.02); }
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card{
+      padding: 26px;
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow:hidden;
+    }
+    .hero-card::after{
+      content:"";
+      position:absolute; inset: -40% -60% auto auto;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle at 30% 30%, rgba(15,118,110,0.14), transparent 60%);
+      pointer-events:none;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(21,128,61,0.18);
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.6px;
+    }
+    .lead{
+      margin:0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 64ch;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .badges{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(15,118,110,0.08);
+      border: 1px solid rgba(15,118,110,0.16);
+      color: #0b3f3a;
+      font-size: 12px;
+      white-space: nowrap;
+      transition: transform .2s var(--ease);
+    }
+    .badge:hover{ transform: translateY(-1px); }
+
+    .side{
+      padding: 20px;
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .side p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .mini{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .tile{
+      border: 1px solid var(--border-2);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 10px 18px rgba(15,23,42,0.04);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .tile:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(15,23,42,0.07);
+    }
+    .tile b{ display:block; font-size: 13px; }
+    .tile span{ display:block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 78ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .service{
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-2);
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 14px 26px rgba(15,23,42,0.05);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease);
+      will-change: transform;
+    }
+    .service:hover{
+      transform: translateY(-3px);
+      border-color: rgba(15,118,110,0.22);
+      box-shadow: 0 18px 34px rgba(15,23,42,0.08);
+    }
+    .icon{
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--primary-weak);
+      border: 1px solid rgba(15,118,110,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 10px;
+      transition: transform .25s var(--ease);
+    }
+    .service:hover .icon{ transform: rotate(-3deg) scale(1.03); }
+
+    .service h3{
+      margin: 0 0 6px;
+      font-size: 14px;
+      letter-spacing: -0.1px;
+    }
+    .service p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .panel{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-2);
+      background: rgba(255,255,255,0.88);
+      box-shadow: var(--shadow-sm);
+    }
+    .steps{
+      display:grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .step{
+      display:flex;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-2);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.92);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    }
+    .step:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(15,23,42,0.06);
+    }
+    .num{
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: rgba(51,65,85,0.08);
+      border: 1px solid rgba(51,65,85,0.14);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #223043;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .step b{ display:block; font-size: 13px; }
+    .step span{ display:block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .form-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    form{
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-2);
+      background: rgba(255,255,255,0.90);
+      box-shadow: var(--shadow-sm);
+    }
+    .field{
+      display:flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input, textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-2);
+      outline: none;
+      font-size: 14px;
+      background: rgba(255,255,255,0.98);
+      color: var(--text);
+      transition: box-shadow .2s var(--ease), border-color .2s var(--ease);
+    }
+    textarea{ min-height: 118px; resize: vertical; }
+    input:focus, textarea:focus{
+      border-color: rgba(15,118,110,0.40);
+      box-shadow: 0 0 0 4px rgba(15,118,110,0.10);
+    }
+
+    .hint{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+
+    .error{
+      font-size: 12px;
+      color: var(--danger);
+      display:none;
+      margin-top: 2px;
+    }
+    .error.show{ display:block; }
+
+    .form-actions{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      margin-top: 6px;
+    }
+
+    .status{
+      display:none;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,118,110,0.22);
+      background: rgba(15,118,110,0.08);
+      color: #0b3f3a;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .status.show{ display:block; }
+
+    .status.error{
+      border-color: rgba(185,28,28,0.25);
+      background: rgba(185,28,28,0.08);
+      color: #7f1d1d;
+    }
+
+    .spinner{
+      width: 14px; height: 14px;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.55);
+      border-top-color: rgba(255,255,255,1);
+      animation: spin .8s linear infinite;
+      display:none;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    footer{
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--border-2);
+      background: rgba(255,255,255,0.55);
+    }
+    .foot{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .foot small{ color: var(--muted); display:block; margin-top: 6px; }
+    .links{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: flex-end;
+    }
+    .links a{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+    .links a:hover{ background: rgba(51,65,85,0.08); color: var(--text); }
+
+    .reveal{ opacity: 0; transform: translateY(14px); }
+    .reveal.in{ opacity: 1; transform: translateY(0); transition: opacity .55s var(--ease), transform .55s var(--ease); }
+
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .head-actions{ display:none; }
+      nav{ justify-content: flex-start; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .form-wrap{ grid-template-columns: 1fr; }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px){
+      .grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+    }
+  </style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="siteHeader">
+  <div class="container">
+    <div class="head">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <b>Revive&Chill</b>
+          <span>Appliance Repair • Austin, TX</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation">
+        <a href="#services">Services</a>
+        <a href="#how">Process</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="head-actions">
+        <div class="pill" title="Call us">
+          📞 <span><b>+1 (512) 555-0197</b></span>
+        </div>
+        <a class="btn" href="#booking">Request service</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container" id="top">
+    <section class="hero reveal">
+      <div class="hero-grid">
+        <div class="card hero-card">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Transparent estimates • In-home service • Workmanship guarantee</span>
+          </div>
+
+          <h1>Professional appliance repair, on your schedule.</h1>
+
+          <p class="lead">
+            We service refrigerators, washers, dishwashers, ovens, dryers, and more across Austin, TX and nearby areas.
+            Describe the issue — you’ll receive a clear quote before any work begins.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#booking">Book a visit</a>
+            <a class="btn secondary" href="#services">View services</a>
+          </div>
+
+          <div class="badges" aria-label="Highlights">
+            <div class="badge"><b>Upfront pricing</b> • confirmed before repairs</div>
+            <div class="badge"><b>Respectful service</b> • clean and careful work</div>
+            <div class="badge"><b>30-day coverage</b> • on completed repairs</div>
+          </div>
+        </div>
+
+        <aside class="card side reveal" aria-label="Quick info">
+          <h2>Quick details</h2>
+          <p>Simple booking, clear communication, and predictable service.</p>
+
+          <div class="mini">
+            <div class="tile">
+              <b>Hours</b>
+              <span>Mon–Sat • 8:00am–6:00pm</span>
+            </div>
+            <div class="tile">
+              <b>Service area</b>
+              <span>Austin + nearby cities</span>
+            </div>
+            <div class="tile">
+              <b>Payment</b>
+              <span>Card / cash</span>
+            </div>
+            <div class="tile">
+              <b>Response time</b>
+              <span>Same-day options when available</span>
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:10px;">
+            <a class="btn" href="tel:+15125550197">Call</a>
+            <a class="btn secondary" href="#booking">Describe the issue</a>
+          </div>
+
+          <p style="margin-top:6px; font-size:12px; color:var(--muted);">
+            This demo includes form validation and real email delivery via a serverless endpoint.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2>Services</h2>
+          <p>Common household appliance repairs. If your unit is not listed, send a request — we will confirm availability.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="service">
+          <div class="icon" aria-hidden="true">❄️</div>
+          <h3>Refrigerator repair</h3>
+          <p>Cooling issues, leaks, noise, ice maker problems, sensors, thermostats, and door seals.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">🧺</div>
+          <h3>Washer repair</h3>
+          <p>Drain and spin failures, vibration, error codes, pumps, belts, water inlet issues, and door locks.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">🌬️</div>
+          <h3>Dryer repair</h3>
+          <p>Not drying, overheating, drum problems, rollers, sensors, airflow and venting concerns.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">🍽️</div>
+          <h3>Dishwasher repair</h3>
+          <p>Cleaning issues, drainage problems, heating faults, cycle interruptions, leaks, and inlet valves.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">🔥</div>
+          <h3>Oven & range repair</h3>
+          <p>Temperature instability, burners not working, ignition issues, control board and display faults.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">⚙️</div>
+          <h3>Diagnostics</h3>
+          <p>Structured troubleshooting with a clear explanation and a quote you can approve or decline.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">🛠️</div>
+          <h3>In-home visit</h3>
+          <p>On-site service across the area. Many repairs can be completed during the first visit.</p>
+        </div>
+
+        <div class="service">
+          <div class="icon" aria-hidden="true">📋</div>
+          <h3>Maintenance guidance</h3>
+          <p>Practical recommendations to reduce repeat failures and extend appliance lifespan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2>Process</h2>
+          <p>Clear steps from request to completion — no hidden stages.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3 style="margin:0; font-size:15px;">What happens next</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <b>Submit a request</b>
+                <span>Share the appliance type and symptoms (plus brand/model if available).</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <b>Confirm details</b>
+                <span>We clarify key points to arrive prepared and reduce delays.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <b>Diagnosis and quote</b>
+                <span>You approve the price before any repair work starts.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div>
+                <b>Repair and verification</b>
+                <span>We complete the work, test the appliance, and provide practical next steps.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin:0; font-size:15px;">Service standards</h3>
+          <div class="steps">
+            <div class="step">
+              <div class="num">✓</div>
+              <div>
+                <b>Clear communication</b>
+                <span>Concise explanations and transparent expectations.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">✓</div>
+              <div>
+                <b>Careful work</b>
+                <span>We protect floors and surfaces, and clean up after completion.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">✓</div>
+              <div>
+                <b>Time discipline</b>
+                <span>We arrive on schedule and notify you if timing changes.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">✓</div>
+              <div>
+                <b>30-day coverage</b>
+                <span>Coverage applies to completed repairs.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" class="reveal">
+      <div class="section-head">
+        <div>
+          <h2>Book a visit</h2>
+          <p>Submit your request — we will confirm details and propose the nearest available time slot.</p>
+        </div>
+      </div>
+
+      <div class="form-wrap">
+        <form id="requestForm" novalidate>
+          <input type="text" name="company" id="company" autocomplete="off" tabindex="-1" aria-hidden="true"
+                 style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
+
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g., Alex Johnson" />
+            <div class="error" id="nameError">Please enter your name (2–60 characters).</div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone (US)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="e.g., +1 (512) 555-0197" />
+            <div class="error" id="phoneError">Please enter a valid US number (10 digits).</div>
+          </div>
+
+          <div class="field">
+            <label for="issue">Problem description</label>
+            <textarea id="issue" name="issue" placeholder="Appliance type, brand/model (if known), symptoms, and any error code."></textarea>
+            <div class="error" id="issueError">Please describe the issue (at least 10 characters).</div>
+          </div>
+
+          <div class="hint">
+            By submitting, you consent to being contacted by phone or text regarding your request.
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" id="submitBtn" type="submit">
+              <span class="spinner" id="spinner" aria-hidden="true"></span>
+              <span id="btnText">Send request</span>
+            </button>
+            <a class="btn secondary" href="tel:+15125550197">Call instead</a>
+          </div>
+
+          <div class="status" id="statusOk" role="status" aria-live="polite"></div>
+          <div class="status error" id="statusErr" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="panel" id="contact" aria-label="Contact details">
+          <h3 style="margin:0; font-size:15px;">Contact</h3>
+          <p style="margin-top:6px; color:var(--muted); font-size:13px;">
+            Austin, TX. Local service for common household appliances.
+          </p>
+
+          <div class="steps" style="margin-top:10px;">
+            <div class="step">
+              <div class="num">📞</div>
+              <div>
+                <b>Phone</b>
+                <span><a href="tel:+15125550197">+1 (512) 555-0197</a></span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">✉️</div>
+              <div>
+                <b>Email</b>
+                <span><a href="mailto:hello@reviveandchill.com">hello@reviveandchill.com</a></span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">⏱️</div>
+              <div>
+                <b>Hours</b>
+                <span>Mon–Sat • 8:00am–6:00pm</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px; padding:12px; border-radius:14px; border:1px solid rgba(51,65,85,0.14); background: rgba(51,65,85,0.04);">
+            <b style="font-size:13px;">Tip</b>
+            <div style="font-size:12px; color: var(--muted); margin-top: 4px;">
+              Including the brand/model and any error code helps speed up diagnosis and parts selection.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <div class="brand" style="padding:0;">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <b>Revive&Chill</b>
+            <span>Appliance Repair • Austin, TX</span>
+            <small>© <span id="year"></span> Revive&Chill. All rights reserved.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="links" aria-label="Footer links">
+        <a href="#services">Services</a>
+        <a href="#how">Process</a>
+        <a href="#booking">Book</a>
+        <a href="#top">Top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const normalizeDigits = (s) => (s || "").replace(/\\D/g, "");
+
+  const isValidUSPhone = (raw) => {
+    const d = normalizeDigits(raw);
+    return (d.length === 10) || (d.length === 11 && d.startsWith("1"));
+  };
+
+  const isValidName = (name) => {
+    const v = (name || "").trim();
+    if (v.length < 2 || v.length > 60) return false;
+    return /^[A-Za-zÀ-ž'’\\-\\s]+$/.test(v);
+  };
+
+  const isValidIssue = (issue) => ((issue || "").trim().length >= 10);
+
+  const setError = (el, msgEl, ok) => {
+    if (ok) {
+      el.style.borderColor = "";
+      msgEl.classList.remove("show");
+    } else {
+      el.style.borderColor = "rgba(185,28,28,0.55)";
+      msgEl.classList.add("show");
+    }
+  };
+
+  const header = $("siteHeader");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 6);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const revealEls = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries){
+      if (e.isIntersecting) e.target.classList.add("in");
+    }
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  $("year").textContent = new Date().getFullYear();
+
+  const form = $("requestForm");
+  const nameEl = $("name");
+  const phoneEl = $("phone");
+  const issueEl = $("issue");
+
+  const nameErr = $("nameError");
+  const phoneErr = $("phoneError");
+  const issueErr = $("issueError");
+
+  const statusOk = $("statusOk");
+  const statusErr = $("statusErr");
+
+  const submitBtn = $("submitBtn");
+  const spinner = $("spinner");
+  const btnText = $("btnText");
+
+  const validateAll = () => {
+    const nameOk = isValidName(nameEl.value);
+    const phoneOk = isValidUSPhone(phoneEl.value);
+    const issueOk = isValidIssue(issueEl.value);
+
+    setError(nameEl, nameErr, nameOk);
+    setError(phoneEl, phoneErr, phoneOk);
+    setError(issueEl, issueErr, issueOk);
+
+    return nameOk && phoneOk && issueOk;
+  };
+
+  ["input", "blur"].forEach(evt => {
+    nameEl.addEventListener(evt, validateAll);
+    phoneEl.addEventListener(evt, validateAll);
+    issueEl.addEventListener(evt, validateAll);
+  });
+
+  const setLoading = (on) => {
+    submitBtn.disabled = on;
+    spinner.style.display = on ? "inline-block" : "none";
+    btnText.textContent = on ? "Sending..." : "Send request";
+    submitBtn.style.filter = on ? "grayscale(0.1)" : "";
+  };
+
+  const showOk = (msg) => {
+    statusErr.classList.remove("show");
+    statusOk.textContent = msg;
+    statusOk.classList.add("show");
+  };
+
+  const showErr = (msg) => {
+    statusOk.classList.remove("show");
+    statusErr.textContent = msg;
+    statusErr.classList.add("show");
+  };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusOk.classList.remove("show");
+    statusErr.classList.remove("show");
+
+    // Honeypot
+    if (($("company").value || "").trim().length > 0) return;
+
+    if (!validateAll()) {
+      if (!isValidName(nameEl.value)) nameEl.focus();
+      else if (!isValidUSPhone(phoneEl.value)) phoneEl.focus();
+      else issueEl.focus();
+      return;
+    }
+
+    setLoading(true);
+
+    try{
+      const payload = {
+        name: nameEl.value.trim(),
+        phone: phoneEl.value.trim(),
+        issue: issueEl.value.trim()
+      };
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok){
+        throw new Error(data?.error || "Request failed. Please try again.");
+      }
+
+      showOk("Thank you. Your request has been sent. We will contact you shortly.");
+      form.reset();
+      [nameEl, phoneEl, issueEl].forEach(el => el.style.borderColor = "");
+      [nameErr, phoneErr, issueErr].forEach(el => el.classList.remove("show"));
+    } catch(err){
+      showErr("We could not send the request right now. Please call or try again in a few minutes.");
+      console.error(err);
+    } finally{
+      setLoading(false);
+    }
+  });
+</script>
+</body>
+</html>
